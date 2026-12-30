@@ -1,0 +1,30 @@
+# Local, read-only viewer. Training and scene management run in Photography on macOS.
+services:
+  preview:
+    container_name: splat-preview
+    image: splat-preview:local
+    build:
+      context: ./.viewer/photo
+      dockerfile_inline: |
+        FROM node:24-trixie-slim
+        WORKDIR /app/.viewer/photo
+        COPY *.mjs *.css ./
+        # Publish only on host loopback. Keep the viewer's Host and Origin checks.
+        RUN sed -i "/server[.]listen(port,/s/127[.]0[.]0[.]1/0.0.0.0/" server.mjs && \
+            grep -q "server.listen(port,'0.0.0.0')" server.mjs
+        CMD ["node", "server.mjs"]
+    init: true
+    environment:
+      PHOTO_PORT: "${SPLAT_PREVIEW_PORT:-8788}"
+    ports:
+      - "127.0.0.1:${SPLAT_PREVIEW_PORT:-8788}:${SPLAT_PREVIEW_PORT:-8788}"
+    volumes:
+      - ./splat-local-main/jobs:/app/splat-local-main/jobs:ro
+      - ./results:/app/results:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:'+process.env.PHOTO_PORT+'/projects').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      start_interval: 1s
+      retries: 3

@@ -1,0 +1,21 @@
+{
+  "gaussians": 385295,
+  "train_args": [
+    "--total-steps",
+    "4000",
+    "--max-splats",
+    "1500000",
+    "--sh-degree",
+    "3",
+    "--max-resolution",
+    "1536",
+    "--refine-every",
+    "75",
+    "--growth-stop-iter",
+    "3000",
+    "--export-every",
+    "500"
+  ],
+  "job": "wide-preview",
+  "wall_s": 121.38285083300434
+}

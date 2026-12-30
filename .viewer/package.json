@@ -1,0 +1,11 @@
+{
+  "name": "local-splat-viewer",
+  "private": true,
+  "dependencies": {
+    "@playcanvas/splat-transform": "3.13.1",
+    "playcanvas": "2.24.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

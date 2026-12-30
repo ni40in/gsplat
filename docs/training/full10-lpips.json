@@ -1,0 +1,39 @@
+{
+  "key": "full10",
+  "metric": "LPIPS",
+  "version": "0.1",
+  "backbone": "SqueezeNet 1.1",
+  "lower_is_better": true,
+  "device": "cpu",
+  "crop": [
+    692,
+    1230
+  ],
+  "packages": {
+    "lpips": "0.1.4",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "pillow": "12.3.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  },
+  "weights_sha256": {
+    "squeezenet1_1-b8a52dc0.pth": "b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b",
+    "squeeze.pth": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76"
+  },
+  "views": {
+    "samplea": 0.31505778431892395,
+    "sampleb": 0.236039400100708,
+    "samplec": 0.3010132610797882,
+    "sampled": 0.2379601001739502,
+    "samplee": 0.3286207616329193,
+    "samplef": 0.28880074620246887,
+    "sampleg": 0.23282290995121002,
+    "sampleh": 0.26076263189315796,
+    "samplei": 0.2589111030101776,
+    "samplej": 0.26281750202178955,
+    "samplek": 0.1754230409860611,
+    "samplel": 0.2866653800010681
+  },
+  "mean": 0.2654078851143519
+}

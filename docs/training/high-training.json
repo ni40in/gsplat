@@ -1,0 +1,61 @@
+{
+  "preset": "high",
+  "settings": {
+    "frames": 200,
+    "max_resolution": 2048,
+    "total_steps": 18000,
+    "growth_stop": 15000,
+    "max_splats": 4000000,
+    "export_every": 1000,
+    "lpips_weight": 0.0,
+    "view_opacity_min": 0.05
+  },
+  "mapper": "auto",
+  "mac": "26.6.2",
+  "python": "3.12.11 (main, Aug 28 2025, 17:00:08) [Clang 20.1.4 ]",
+  "versions": {
+    "pycolmap": "4.1.0",
+    "numpy": "1.26.4",
+    "sharp-frames": "0.3.1",
+    "Pillow": "12.3.0"
+  },
+  "splat_local": "1b6ac89c4240f78513a5c50d8081e099c16c6367",
+  "brush": "brush-cli 0.3.0",
+  "elapsed_s": {
+    "frames": 20.814812915865332,
+    "poses": 216.70897654164582,
+    "train": 1066.3318146253005,
+    "ply_export": 0.7741498751565814,
+    "html_export": 4.78564149979502,
+    "checks": 22.694014083128422
+  },
+  "pairing": "sequential",
+  "overlap": 20,
+  "loop_detection": false,
+  "ply_bytes": 254287540,
+  "gaussians": 1077483,
+  "html_bytes": 23785164,
+  "node": "v24.4.1",
+  "splat_transform": "3.13.1",
+  "job": "wide-high",
+  "train_args": [
+    "--total-steps",
+    "18000",
+    "--max-splats",
+    "4000000",
+    "--sh-degree",
+    "3",
+    "--max-resolution",
+    "2048",
+    "--refine-every",
+    "200",
+    "--growth-stop-iter",
+    "15000",
+    "--export-every",
+    "1000"
+  ],
+  "exports_sha256": {
+    "exports/scene.ply": "540656dc7ddd386240fc034e8487cd3feb4da39971ff97397cbcade0de8e8f69",
+    "exports/scene.html": "55aedd1f90e29715df3aa58147a30329e41dc25e1270c67d700f343ff6369121"
+  }
+}

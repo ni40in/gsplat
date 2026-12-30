@@ -1,0 +1,18 @@
+{
+  "version": "1.1.4",
+  "views": 100,
+  "splats": 686926,
+  "load_s": 0.800320250011282,
+  "loop_s": 89.98477224999806,
+  "export_s": 0.17915999999968335,
+  "job": "wide-preview",
+  "config": {
+    "iterations": 10000,
+    "sh_degree": 3,
+    "num_downscales": 0,
+    "refine_every": 100,
+    "keep_crs": true
+  },
+  "wall_s": 91.09720879199449,
+  "bytes": 170359201
+}

@@ -1,0 +1,66 @@
+{
+  "preset": "preview",
+  "settings": {
+    "frames": 100,
+    "max_resolution": 1536,
+    "total_steps": 10000,
+    "growth_stop": 6000,
+    "max_splats": 1500000,
+    "export_every": 500,
+    "lpips_weight": 0.0,
+    "view_opacity_min": 0.05
+  },
+  "mapper": "auto",
+  "mac": "26.6.2",
+  "python": "3.12.11 (main, Aug 28 2025, 17:00:08) [Clang 20.1.4 ]",
+  "versions": {
+    "pycolmap": "4.1.0",
+    "numpy": "1.26.4",
+    "sharp-frames": "0.3.1",
+    "Pillow": "12.3.0"
+  },
+  "splat_local": "1b6ac89c4240f78513a5c50d8081e099c16c6367",
+  "brush": "brush-cli 0.3.0",
+  "elapsed_s": {
+    "frames": 27.83277158299461,
+    "poses": 30.727457750122994,
+    "train": 409.23535195877776,
+    "ply_export": 0.7007740410044789,
+    "html_export": 3.1374918329529464,
+    "checks": 22.984851417131722
+  },
+  "pairing": "sequential",
+  "overlap": 20,
+  "loop_detection": false,
+  "ply_bytes": 172045787,
+  "gaussians": 729001,
+  "html_bytes": 17350552,
+  "node": "v24.4.1",
+  "splat_transform": "3.13.1",
+  "first_pose_attempt": {
+    "feature_extraction_s_approx": 18,
+    "vocabulary_download_and_restart_s_approx": 108,
+    "note": "Resume used all 100 saved feature sets. elapsed_s.poses measures the second pass. See reconstruction.log for timestamps."
+  },
+  "job": "wide-preview",
+  "train_args": [
+    "--total-steps",
+    "10000",
+    "--max-splats",
+    "1500000",
+    "--sh-degree",
+    "3",
+    "--max-resolution",
+    "1536",
+    "--refine-every",
+    "100",
+    "--growth-stop-iter",
+    "6000",
+    "--export-every",
+    "500"
+  ],
+  "exports_sha256": {
+    "exports/scene.ply": "f2e2831b999ab01c9e452bfdc0762b5de47722d10c7376357402ba66cab032a2",
+    "exports/scene.html": "692116c473ef336a5ec528524b8d1e6e96c3569820a731492ee8a9f092d15f95"
+  }
+}

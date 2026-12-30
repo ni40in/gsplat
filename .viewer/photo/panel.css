@@ -1,0 +1,379 @@
+body { background:#141719; color-scheme:dark; }
+:is(.photographing,.cleaning) :is(.sse-ui,.sse-sceneLayer) { display:none !important; }
+.sse-viewer.picking > canvas { cursor:crosshair !important; }
+#film-plane { pointer-events:none; }
+#focus-mark {
+  pointer-events:none; position:absolute; width:24px; height:24px;
+  transform:translate(-50%,-50%); border:1.5px solid #ffd075; border-radius:4px;
+  box-shadow:0 0 0 1px #20100070, inset 0 0 0 1px #20100070;
+}
+#photo, #photo-message, #photo-error, #photo-progress {
+  --key:#f5c27b; --paper:#edf1f3; --sub:#afbac0; --well:#191d21; --cap:#353c42;
+  font:13px/1.35 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  color:var(--paper); position:fixed; z-index:50; font-variant-numeric:tabular-nums;
+}
+#photo [hidden], #photo-progress[hidden] {display:none}
+#photo {
+  box-sizing:border-box; top:16px; right:16px; width:min(278px,calc(100vw - 32px));
+  padding:10px 12px 12px; background:#24292ef7; border-radius:13px;
+  border:1px solid #ffffff1f; box-shadow:0 6px 24px #0003;
+  max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; user-select:none;
+}
+#photo :is(button,input,select), #photo-progress button {
+  font:inherit; font-variant-numeric:tabular-nums; color:inherit; border:none;
+  box-sizing:border-box; min-width:0; margin:0;
+}
+#photo button,#photo select,#photo-progress button {
+  min-height:30px; border-radius:6px; cursor:pointer; padding:4px 8px;
+  background:var(--cap); font-size:12px; font-weight:500;
+}
+#photo select { background:var(--well); }
+#photo button { display:flex; align-items:center; justify-content:center; gap:7px; }
+#photo button:disabled { cursor:default; opacity:.42; }
+#photo :is(button,select):hover:enabled {filter:brightness(1.2)}
+#photo button:active:enabled {transform:translateY(1px)}
+#photo :focus-visible {outline:2px solid var(--key); outline-offset:2px;}
+#photo .row, #photo .pair {display:flex; align-items:center; gap:6px;}
+#photo .row > :is(button,select,input,.pair) {flex:1}
+#photo .row > .fold { flex:0 0 27px; padding:0; font-size:17px; background:none; color:var(--sub); line-height:1 }
+#photo .fold[aria-expanded=true] {transform:rotate(180deg)}
+#photo .pair { border-radius:7px; background:var(--well); padding:3px; gap:0; }
+#photo .pair button { flex:1; background:transparent; min-height:26px; color:var(--sub); }
+#photo .row button[aria-pressed=true] {color:var(--key); background:#584839;}
+#photo .pair button[aria-pressed=true] {color:var(--paper); background:#444d55;}
+#photo #photo-on[aria-pressed=true] {color:#212225; background:var(--key);}
+#photo .section {border-top:1px solid #ffffff19; margin-top:11px; padding-top:11px;}
+#photo :is(#choose,#actions,#library-body .row,#movie-body .row,.section .pair) {margin:9px 0}
+#photo #choose {gap:4px}
+#photo #looks {font-weight:600; text-overflow:ellipsis; padding-inline:5px}
+#photo #choose #library {flex:none; padding-inline:5px}
+#photo #choose #crop {flex:0 0 56px; padding-inline:2px}
+#photo #pick,#photo #compare,#photo #still { flex:2; }
+#photo #compare { touch-action:none; }
+#photo #still,#photo #movie { background:var(--key); color:#201f1d; font-weight:650; }
+#photo #movie { width:100%; min-height:34px; }
+#photo #movie-body .row button { white-space:nowrap; padding-inline:3px; }
+#photo .distance { margin-top:10px; }
+#photo .distance span,#photo small,#photo .rack,#photo .help summary { color:var(--sub); font-size:11px; }
+#photo .help summary { cursor:pointer; padding:2px 0; }
+#photo .help summary:hover { color:var(--paper); }
+#photo .help p { margin:5px 0; }
+#photo small { text-align:center; display:block; margin-top:9px; }
+#photo .distance input, #photo #name {border-radius:4px; background:var(--well); padding:5px 7px; }
+#photo #distance { color:var(--key); margin-left:auto; flex:0 0 80px; text-align:right; }
+#photo .switch { display:flex; gap:7px; align-items:center; flex:0 0 78px; cursor:pointer; font-weight:550; }
+#photo input[type=checkbox] { accent-color:var(--key); width:15px; height:15px; cursor:pointer; }
+#photo .rail { display:grid; align-items:center; grid-template-columns:74px 1fr 48px; gap:5px; font-size:12px; height:26px; color:#d5dde0; }
+#photo .rail:first-child {margin-top:5px}
+#photo .rail .toggle { justify-content:start; padding:0; background:none; font-weight:400; gap:5px; min-height:24px; }
+#photo .rail .toggle::before { content:""; width:5px; height:5px; border:1px solid #838c91; border-radius:50%; }
+#photo .rail .toggle[aria-pressed=true]::before { background:#adc2cb; border-color:#adc2cb; }
+#photo .rail .toggle:hover::before { border-color:var(--key); }
+#photo .rail label { padding-left:12px; }
+#photo .rail output { text-align:right; color:var(--sub); }
+#photo .off {opacity:.55}
+#photo input[type=range] {appearance:none; width:100%; height:24px; background:none; cursor:ew-resize}
+#photo input[type=range]::-webkit-slider-runnable-track { height:2px; background:#5a636a; }
+#photo input[type=range]::-webkit-slider-thumb {appearance:none; background:#dce4e7; border-radius:10px; width:11px; height:11px; margin-top:-4.5px; }
+#photo #rack {background:repeating-linear-gradient(90deg,#677077 0px 1px, transparent 1px 5px) center 80% / 100% 6px no-repeat,
+  repeating-linear-gradient(90deg,#93999e 0 1px,transparent 1px 25px) center 85% / 100% 11px no-repeat; }
+#photo #rack::-webkit-slider-runnable-track {background:transparent}
+#photo #rack::-webkit-slider-thumb {background:var(--key); width:4px;height:20px;margin-top:-9px; border-radius:2px;}
+#photo-message,#photo-error {
+  max-width:min(420px,80vw); left:16px; bottom:22px; padding:11px 15px; overflow-wrap:anywhere;
+  border-radius:8px; background:#1f2428f5; box-shadow:0 2px 20px #0003; pointer-events:none;
+}
+#photo-error {top:18px;bottom:auto; color:#ffca9b; cursor:pointer;pointer-events:auto}
+#photo #behind {margin-top:5px;color:var(--key)}
+#photo-progress {inset:0;display:grid;place-items:end center; background:#0b0c0d45;padding:30px;}
+#photo-progress > div {background:var(--well);padding:10px 14px;border-radius:10px;display:flex;align-items:center;gap:15px;}
+@media (max-width:680px) {
+  #photo {top:auto;bottom:8px;right:8px;max-height:47dvh;}
+  body:not(.photographing) #photo {bottom:auto;top:8px}
+  #photo-message {top:8px;bottom:auto;left:8px}
+  #photo-error {top:64px}
+}
+#photo #tabs { margin-top:9px; }
+#photo #tabs button { padding:3px 4px; }
+#photo #tabs button[aria-pressed=true] { color:#ffe0ad; }
+#photo #optics-pane section:first-child { margin-top:0; border-top:0; }
+#photo #quality { margin-top:6px; }
+#photo #quality select { min-height:26px; font-size:12px; }
+#photo #pupil { flex:2; }
+#photo #quality option { font-size:13px; }
+#photo #timeline .row:first-child { justify-content:space-between; }
+#photo #timeline input[type=number] { width:52px; flex:auto; padding:5px; background:var(--well); border-radius:4px; }
+#photo #timeline-key { flex:1.55; }
+#photo #timeline-export { background:var(--key); color:#201f1d; font-weight:650; width:100%; }
+#photo :is(#timeline-time,#sun-state) { color:var(--key); }
+#photo :is(#timeline,.heading) { font-size:12px; }
+#photo .heading { margin:10px 0 6px; justify-content:space-between; }
+#photo .sun-actions { margin-bottom:5px; }
+#photo p { color:var(--sub); line-height:1.4; font-size:12px; margin:9px 0; }
+#photo #field { display:block; width:100%; height:auto; border-radius:6px; background:#181d20; touch-action:none; cursor:grab; }
+#photo #field[hidden] {display:none}
+#photo #field:active {cursor:grabbing}
+#photo #splats-pane .heading { padding-top:9px; border-top:1px solid #ffffff19; }
+#photo #splats-pane strong + .rail {margin-top:7px}
+#photo .effect-help { margin:0 0 5px 12px; text-align:left; }
+@media (min-width:681px) and (max-height:880px) {
+  #photo #optics-pane .rail {height:24px}
+  #photo #optics-pane .section {padding-top:6px}
+  #photo #help-fisheye {display:none}
+}
+#photo .rail {grid-template-columns:78px 1fr 48px}
+#photo .rail .toggle {white-space:nowrap}
+#photo header { position:sticky; top:-10px; padding:10px 0 4px; margin:-10px 0 -4px; background:#24292e; z-index:2; }
+
+/* Keep the scene name and picker separate from the photography controls. */
+#photo #files {margin-top:9px}
+#photo #files label {font-size:13px; font-weight:600; cursor:pointer}
+#photo #scene-count {color:var(--sub); font-weight:400}
+#photo #files #new-scene {flex:none; margin-left:auto; padding:3px 7px; color:var(--key); min-height:26px; gap:4px;}
+#photo #new-scene span {font-size:16px; line-height:1}
+#photo #files .row + .row {margin-top:6px}
+#photo #scene-folder {flex:0 0 30px; padding:0; color:var(--sub)}
+#photo #scene {
+  min-height:34px; padding:6px 9px; font-size:13px; text-overflow:ellipsis;
+  border:1px solid #ffffff24;
+}
+#photo #scene:hover:enabled {border-color:var(--key)}
+#photo #scene:disabled {opacity:.55; cursor:default}
+@supports (appearance:base-select) {
+  #photo #scene, #photo #scene::picker(select) {appearance:base-select}
+  #photo #scene > button {display:contents}
+  #photo #scene selectedcontent {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  #photo #scene selectedcontent > span {color:var(--sub); font-weight:400}
+  #photo #scene::picker-icon {color:var(--key)}
+  #photo #scene::picker(select) {
+    background:#24292e; color:var(--paper); border:1px solid #ffffff30;
+    border-radius:9px; box-shadow:0 8px 26px #0006; padding:5px; margin-block:4px;
+    max-height:min(420px,55dvh); width:min(270px,100vw - 32px);
+    overscroll-behavior:contain;
+  }
+  #photo #scene optgroup {font-size:12px; color:var(--sub); padding:4px 0}
+  #photo #scene optgroup:not([hidden]) + optgroup {border-top:1px solid #ffffff19; padding-top:8px}
+  #photo #scene option {
+    font-size:13px; color:var(--paper); padding:8px; border-radius:5px; gap:6px;
+    white-space:normal; overflow-wrap:anywhere; cursor:pointer;
+  }
+  #photo #scene option:first-of-type {margin-top:5px}
+  #photo #scene option > span {margin-left:auto; color:var(--sub); font-size:12px; white-space:nowrap}
+  #photo #scene option span span {display:none}
+  #photo #scene option:checked {color:var(--key); background:#584839}
+  #photo #scene option:checked > span {color:inherit}
+  #photo #scene option:hover {background:var(--cap)}
+  #photo #scene option:focus-visible {outline-offset:-2px}
+}
+#photo #scene-activity:not([hidden]) {display:block; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:7px; width:100%; color:var(--key); background:var(--well)}
+dialog.photo-dialog {
+  --key:#f5c27b; --paper:#edf1f3; --sub:#afbac0; --well:#191d21; --cap:#353c42;
+  color:var(--paper); background:#24292e; color-scheme:dark; width:min(418px,calc(100vw - 28px));
+  border:1px solid #ffffff24; border-radius:15px; padding:22px; margin:auto;
+  max-height:calc(100dvh - 28px); overflow:auto; overscroll-behavior:contain;
+  box-shadow:0 20px 70px #0007; font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+dialog.photo-dialog, dialog.photo-dialog * {box-sizing:border-box}
+dialog.photo-dialog [hidden] {display:none!important}
+dialog.photo-dialog::backdrop {background:#080b0f99; backdrop-filter:blur(4px)}
+#scene-dialog :is(.scene-top,.scene-actions,.stage-row,.clip-summary,.qualities) {display:flex; align-items:center; gap:10px}
+#scene-dialog .scene-top, #scene-dialog .stage-row {justify-content:space-between}
+dialog.photo-dialog h2 {margin:0; font-size:21px; letter-spacing:-.4px; font-weight:600}
+dialog.photo-dialog p {font-size:13px; color:var(--sub); margin:12px 0 16px}
+dialog.photo-dialog :is(button,input,select) {border:1px solid transparent; border-radius:7px; font:inherit; min-width:0; min-height:36px; margin:0; color:inherit}
+dialog.photo-dialog button {display:flex; justify-content:center; align-items:center; gap:7px; cursor:pointer; padding:6px 12px; font-size:13px; font-weight:550; background:var(--cap)}
+dialog.photo-dialog :is(button,select):hover:enabled {filter:brightness(1.13)}
+dialog.photo-dialog button:disabled {opacity:.45;cursor:default}
+#scene-dialog #scene-close {font:22px/1 sans-serif;min-height:28px;width:28px;padding:1px;background:none;color:var(--sub)}
+#scene-dialog #scene-close:hover {background:var(--cap)}
+dialog.photo-dialog :focus-visible,dialog.photo-dialog input:focus-visible+span {outline:2px solid var(--key); outline-offset:2px}
+#scene-dialog #browse-footage {width:100%;background:#1b2024; border:1px dashed #717d85; color:var(--key); min-height:52px}
+#scene-dialog #browse-footage:hover {border-color:var(--key)}
+#scene-form:has(#clip-settings:not([hidden])) .folder-hint {display:none}
+#scene-dialog #scene-form:has(#clip-settings:not([hidden])) #browse-footage {margin-top:12px;min-height:36px}
+#scene-dialog label, #scene-dialog legend {display:block; font-size:13px; font-weight:550; margin:15px 0 5px}
+#scene-dialog input[type=text],#scene-dialog select {background:var(--well); border-color:#ffffff12; padding:5px 9px; width:100%; font-size:13px; text-overflow:ellipsis}
+#scene-dialog select {cursor:pointer}
+#scene-dialog .clip-summary {margin:10px 0}
+#scene-dialog .clip-summary div {min-width:0; font-size:13px}
+#scene-dialog .lidar-option {display:flex; align-items:flex-start; gap:9px; margin:10px 0; cursor:pointer}
+#scene-dialog .lidar-option input {flex:none; min-height:0; width:16px; height:16px; margin-top:1px; accent-color:var(--key)}
+#scene-dialog .lidar-option small {margin-top:1px; font-weight:400}
+#scene-dialog strong,#scene-dialog small,#scene-dialog p {overflow-wrap:anywhere}
+#scene-dialog #clip-preview {width:55px;height:62px;object-fit:cover; background:var(--well); border-radius:5px;flex:none}
+#scene-dialog fieldset {border:0; padding:0; margin:15px 0}
+#scene-dialog legend {margin:0 0 6px;padding:0}
+#scene-dialog .qualities {gap:3px; flex-wrap:wrap; background:var(--well); padding:3px; border-radius:8px}
+#scene-dialog .qualities label {flex:1 0 22%; margin:0; text-align:center; position:relative;cursor:pointer}
+#scene-dialog .qualities input {position:absolute;width:1px; height:1px;min-height:0;opacity:0}
+#scene-dialog .qualities span {display:block;color:var(--sub);padding:7px 0; border-radius:5px}
+#scene-dialog .qualities input:checked+span {background:#464e56;color:#ffe1b3}
+#scene-dialog small {font-size:12px; display:block; color:var(--sub); margin-top:4px}
+#scene-dialog #quality-info {margin-top:7px}
+#scene-dialog .scene-note {font-size:12px; border-top:1px solid #ffffff1a; padding-top:13px; margin:16px 0}
+#scene-dialog .scene-note:empty {display:none}
+dialog.photo-dialog .primary {background:var(--key);color:#211d16; font-weight:650}
+#scene-dialog #create-scene {width:100%;min-height:39px}
+@media(max-height:820px) {
+  #scene-dialog.photo-dialog {padding:16px}
+  #scene-dialog #scene-form :is(label[for],fieldset) {margin-top:10px}
+  #scene-dialog #scene-form fieldset {margin-bottom:10px}
+  #scene-dialog #scene-form .scene-note {margin:10px 0;padding-top:9px}
+  #scene-dialog #clip-preview {height:48px}
+}
+#scene-dialog #scene-progress {margin-top:15px}
+#scene-dialog .stage-row {margin-top:20px; color:var(--key); font-size:13px}
+#scene-dialog progress {accent-color:var(--key); width:100%; height:9px;display:block;margin:7px 0}
+#scene-dialog #checkpoint-step {margin-bottom:10px}
+#scene-dialog #open-checkpoint {display:block; color:var(--key); margin-top:10px; font-size:13px}
+#scene-dialog .scene-actions {flex-wrap:wrap}
+#scene-dialog .scene-actions button {flex:1;white-space:nowrap}
+#scene-dialog #scene-error {color:#ffd2af; margin-bottom:0}
+
+/* Cleanup previews the whole scene without a crop or photography effects. */
+#photo header .pair button {padding-inline:5px;flex:1 0 auto}
+#photo header #cleanup[aria-pressed=true] {background:var(--key);color:#212225;font-weight:650}
+#photo #cleanup-pane .heading {margin-top:0;font-size:13px}
+#photo :is(#cut-suggest,#cut-auto) {flex:none;min-height:25px;padding:4px 8px;color:var(--key)}
+#photo #cut-auto {min-width:55px}
+#photo #cut-auto[aria-pressed=true] {background:var(--key);color:#211d16;font-weight:650}
+#photo #cleanup-pane p {margin:8px 0 11px;color:var(--sub);font-size:12px}
+#photo #cut-distribution {display:block;width:calc(100% - 10px);height:33px;margin:0 5px}
+#photo :is(#cut-slider,#cut-size) {display:block;height:18px}
+#photo :is(#cut-slider,#cut-size)::-webkit-slider-thumb {background:var(--key);width:12px;height:12px;margin-top:-5px}
+#photo #cleanup-pane #cut-size-help {margin:6px 0 3px}
+#photo #cut-size-count {color:var(--key)}
+#photo #cut-size+.cut-scale {margin-bottom:10px}
+#photo .cut-scale {justify-content:space-between;font-size:11px;color:var(--sub);min-height:17px}
+#photo #cut-depth {color:var(--key);font-weight:550;font-size:12px}
+#photo #cut-count {color:var(--paper);font-size:12px;margin:13px 0 9px}
+#photo #cleanup-pane #cut-caution {color:var(--key)}
+#photo #cleanup-pane .switch {font-size:12px;font-weight:400;margin-bottom:12px}
+#photo #cut-compare {flex:1.75;touch-action:none}
+#photo #cleanup-pane .section {font-size:12px}
+#photo #cut-name {width:100%;margin:6px 0 9px;background:var(--well);padding:8px;border-radius:6px}
+#photo #cut-save {width:100%;min-height:33px;color:#201f1d;background:var(--key);font-weight:650}
+#photo #cleanup-pane small {text-align:left;margin:8px 0 1px}
+#photo #brush-heading {justify-content:space-between;margin-bottom:6px}
+#photo #brush-heading span {font-size:12px;color:var(--sub)}
+#photo #brush-heading kbd {
+  font-family:inherit;font-size:11px;font-weight:600;padding:1px 5px;
+  background:var(--cap);color:var(--paper);border:1px solid #ffffff30;border-radius:4px;
+}
+#photo #brush-heading.armed kbd {color:#211d16;background:var(--key)}
+#photo #brush-settings .row {font-size:12px;gap:10px}
+#photo #brush-settings output {min-width:40px;text-align:right;color:var(--key)}
+#photo #brush-settings .switch {margin:8px 0}
+#photo #brush-history {margin-bottom:11px}
+#photo #brush-history[hidden] {display:none}
+#photo #brush-history button {min-height:26px}
+#photo #brush-count {color:var(--sub);font-size:12px;flex:1.55}
+#photo #cleanup-pane #brush-notice {color:var(--key)}
+.sse-viewer > canvas.erasing {cursor:none!important}
+#eraser-layer {position:fixed;inset:0;z-index:40;pointer-events:none;cursor:none;overflow:hidden;user-select:none}
+#eraser-layer[hidden],#eraser-layer [hidden] {display:none!important}
+#eraser-layer div {
+  position:absolute;box-sizing:border-box;pointer-events:none;transform:translate(-50%,-50%);
+  border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #141517cb,inset 0 0 0 1px #1415178c;
+  background:#ffd98e19;
+}
+#eraser-layer.through div {border-color:#ff966f;background:#ff794c20}
+#eraser-layer div::after {
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:3px;height:3px;border-radius:50%;background:white;box-shadow:0 0 0 1px #17191c;
+}
+
+/* Browse projects without losing the open scene. */
+#photo #projects {
+  width:100%; min-height:32px; justify-content:flex-start; margin-bottom:8px;
+  color:var(--key); background:var(--well); padding:4px 9px;
+}
+#photo #projects svg {flex:none}
+#photo #projects span {font-size:17px; color:var(--sub)}
+#photo #current-project {color:var(--paper); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px}
+#scene-dialog .project-field {display:flex; align-items:center; gap:8px; margin:5px 0 16px}
+#scene-dialog #import-project {color:var(--key); flex:none; padding:6px 9px}
+#projects-dialog {width:min(720px,100vw - 24px); padding:0}
+#projects-dialog .project-browser {
+  display:grid; grid-template-columns:215px minmax(0,1fr);
+  height:min(554px,100dvh - 32px); position:relative;
+}
+#projects-dialog :is(nav,section) {min-width:0; min-height:0; display:flex; flex-direction:column}
+#projects-dialog nav {background:#1b2024; padding:20px 12px 12px; border-right:1px solid #ffffff15}
+#projects-dialog h2 {margin:0 6px 16px; font-size:19px}
+#projects-dialog #new-project {color:var(--key); background:#2c3339; margin-bottom:12px}
+#projects-dialog :is(#project-list,#project-scenes) {overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:4px}
+#projects-dialog #project-list button {
+  width:100%; background:none; justify-content:start; text-align:left; padding:10px 8px; gap:9px;
+}
+#projects-dialog #project-list button:hover {background:#ffffff0b}
+#projects-dialog #project-list button[aria-pressed=true] {background:#584839; color:#ffda9d}
+#projects-dialog #project-list svg {flex:none}
+#projects-dialog #project-list span {overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+#projects-dialog #project-list small {margin-left:auto; font-size:12px; font-weight:400}
+#projects-dialog #project-switch {display:none}
+#projects-dialog section {padding:0 12px 12px}
+#projects-dialog .project-toolbar {
+  display:flex; align-items:center; gap:12px; padding:15px 44px 15px 8px;
+  border-bottom:1px solid #ffffff17; margin-bottom:4px;
+}
+#projects-dialog .project-heading {display:flex; align-items:center; min-width:0; gap:4px}
+#projects-dialog h3 {margin:0; font-size:18px; letter-spacing:-.3px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+#projects-dialog #project-new-scene {margin-left:auto; flex:none}
+#projects-dialog :is(#projects-close,#rename-project,#delete-project,[data-delete]) {background:none; color:var(--sub); padding:0; min-height:30px; width:30px; flex:none}
+#projects-dialog :is(#projects-close,#rename-project):hover {background:var(--cap)}
+#projects-dialog :is(#delete-project,[data-delete]):is(:hover,:focus-visible) {background:#f97c711a; color:#ffaba2}
+#projects-dialog #projects-close {position:absolute; top:18px; right:14px; font:22px/1 sans-serif}
+#projects-dialog .project-scene {display:flex; align-items:center; padding-right:8px; border-radius:8px; gap:6px}
+#projects-dialog .project-scene:hover {background:#ffffff0a}
+#projects-dialog .project-scene:has([aria-current]) {background:#f5c27b12}
+#projects-dialog [data-open] {flex:1; text-align:left; justify-content:start; background:none; padding:8px; gap:13px}
+#projects-dialog .capture-frame {
+  position:relative; flex:none; width:60px; height:54px; display:grid; place-items:center;
+  border-radius:5px; background:var(--well); color:var(--sub); overflow:hidden;
+}
+#projects-dialog .capture-frame img {position:absolute; width:100%; height:100%; object-fit:cover}
+#projects-dialog .scene-caption {min-width:0; overflow-wrap:anywhere}
+#projects-dialog .scene-caption strong {font-weight:550; font-size:14px}
+#projects-dialog .scene-caption small {display:block; font-size:12px; color:var(--sub); margin-top:3px; font-weight:400}
+#projects-dialog .viewing {color:var(--key); margin-left:auto; font-size:12px}
+#projects-dialog [data-move] {color:var(--sub); min-height:30px; padding:4px 8px; background:none; font-size:12px}
+#projects-dialog [data-move]:hover {background:var(--cap); color:var(--paper)}
+#projects-dialog #project-empty {text-align:center; margin:auto; padding:20px; font-size:16px}
+#projects-dialog #project-empty svg {display:block; width:32px; height:32px; color:var(--sub); margin:0 auto 12px}
+#projects-dialog #project-empty p {max-width:235px; margin:6px auto}
+#project-editor label {display:block; margin-top:16px; font-size:13px; font-weight:550}
+#project-editor :is(input,select),#projects-dialog select {
+  display:block; width:100%; background:var(--well); border-color:#ffffff20;
+  padding:7px 10px; margin-top:6px; font-size:14px; font-weight:400;
+}
+:is(#project-editor,#delete-dialog) .project-actions {display:flex; justify-content:flex-end; gap:8px; margin-top:20px}
+#project-editor p {overflow-wrap:anywhere}
+#project-editor #project-error,#delete-dialog #delete-error {color:#ffd2af}
+#delete-dialog {overflow-wrap:anywhere}
+#delete-dialog #delete-target {display:block; margin-top:14px; font-weight:550}
+#delete-dialog #delete-counts {font-size:12px; margin-top:4px}
+#delete-dialog #delete-effects {color:var(--paper); margin-bottom:8px}
+#delete-dialog #delete-keep {margin-top:0}
+#delete-dialog p:empty {display:none}
+#delete-dialog #delete-confirm {background:#ffaba2; color:#321713; font-weight:650}
+@media (max-width:630px) {
+  #projects-dialog .project-browser {grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); height:min(680px,100dvh - 32px)}
+  #projects-dialog nav {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:12px}
+  #projects-dialog h2 {margin:0; align-self:center}
+  #projects-dialog #projects-close {right:10px; top:15px}
+  #projects-dialog #new-project {padding:4px 8px; margin:0 36px 0 0}
+  #projects-dialog #project-list {display:none}
+  #projects-dialog #project-switch {display:block; grid-column:1/-1; margin:0}
+  #projects-dialog .project-toolbar {gap:4px; padding:10px 0}
+  #projects-dialog h3 {font-size:15px}
+  #projects-dialog #project-new-scene {padding-inline:7px}
+  #projects-dialog section {padding:0 8px 8px}
+  #projects-dialog .capture-frame {width:40px; height:46px}
+  #projects-dialog [data-open] {gap:8px; padding:6px 4px}
+  #projects-dialog .viewing {font-size:0}
+  #projects-dialog .viewing::after {content:"✓"; font-size:16px}
+  #projects-dialog .project-scene {padding-right:0; gap:2px}
+}

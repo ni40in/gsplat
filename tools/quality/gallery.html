@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' file:">
+<title>Climbing wall | Splat quality</title>
+<style>
+:root{font-family:"Avenir Next",system-ui,sans-serif;color:#142635;background:#edf2f5;--ink:#142635;--muted:#4b6172;--mark:#1552ae;--line:#bdcdd6;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;padding:0 3vw 48px}
+main{max-width:clamp(800px,calc(169svh - 375px),1350px);margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2vw,30px);line-height:1.12;font-weight:650;letter-spacing:-.04em}
+h2{font-size:23px;letter-spacing:-.03em;font-weight:650}
+header,.tools,.frame,.caption{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;min-height:78px;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+header p{font-size:13px;margin-top:3px;color:var(--muted)}
+a{color:var(--mark);text-underline-offset:3px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.tools{gap:18px;font-size:14px;font-weight:600}
+.frame{gap:7px}
+#stamp{min-width:60px;text-align:center}
+.tools button{height:34px;min-width:34px;border:1px solid var(--line);border-radius:6px;background:#fff;display:grid;place-items:center}
+.tools button:hover:not(:disabled){border-color:var(--mark)}
+#zoom{padding:0 10px;grid-auto-flow:column;gap:5px}
+#zoom[aria-pressed=true]{background:var(--mark);color:white;border-color:var(--mark)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.caption{height:44px;justify-content:space-between;font-size:clamp(14px,1.4vw,17px);font-weight:600;letter-spacing:-.018em}
+select{max-width:70%;padding-right:5px;font-weight:600;margin-left:-3px}
+.caption span{font-size:13px;color:var(--muted);font-weight:500}
+.photo{overflow:hidden;cursor:zoom-in;aspect-ratio:692/1230;background:#d2e0e7}
+.photo img{display:block;pointer-events:none;width:100%;transform-origin:var(--x,50%) var(--y,50%)}
+.enlarge .photo img{transform:scale(2.5)}
+.enlarge .photo{cursor:zoom-out}
+.metric{margin:6px 0 11px;color:var(--muted);font-weight:500;font-size:clamp(12px,1.1vw,14px)}
+nav{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+nav button{aspect-ratio:1.45;position:relative;overflow:hidden;border-radius:3px;background:var(--ink)}
+nav img{width:100%;height:100%;display:block;object-fit:cover}
+nav button[aria-current=true]{outline:3px solid var(--mark);outline-offset:1px}
+nav button:hover{outline:2px solid var(--mark);outline-offset:1px}
+.instructions{display:flex;justify-content:space-between;gap:15px;font-size:13px;color:var(--muted);margin-top:12px}
+section{margin-top:38px}
+section p{max-width:78ch;color:var(--muted);line-height:1.5;font-size:15px;margin:9px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:right;white-space:nowrap}
+.scroll{overflow:auto;margin:16px 0}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.name{font-weight:600}
+.bar{display:inline-block;width:clamp(50px,13vw,170px);margin-left:16px;text-align:left}
+.bar i{display:block;height:7px;background:#668495}
+tr.active .bar i{background:var(--mark)}
+tr.active td:first-child{color:var(--mark)}
+@media(max-width:940px){
+ body{padding:0 12px 30px}
+ .panes{gap:6px}
+ .tools{gap:8px}
+ .caption{height:auto;min-height:54px;align-items:start;flex-direction:column;justify-content:center;gap:0}
+ select{max-width:100%;font-size:14px}
+ .caption span{font-size:12px}
+ nav{grid-template-columns:repeat(6,1fr)}
+ nav button{aspect-ratio:1.8}
+ .bar{display:none}
+ table{font-size:13px}
+}
+@media(max-width:600px){
+ header{align-items:start;flex-direction:column;gap:12px}
+ .tools{width:100%;justify-content:space-between}
+ .panes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .source{display:none}
+ .caption{font-size:15px}
+ .metric{font-size:11.5px;min-height:32px}
+ .instructions{font-size:12px}
+ .instructions span{max-width:65%}
+ th,td{padding:8px 5px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Climbing wall</h1><p><span id="settitle"></span> &nbsp;·&nbsp; <a id="alternate"></a></p></div>
+  <div class="tools">
+    <button id="zoom" aria-pressed="false" title="Magnify all views together">
+      <svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.7"/><path d="M12 12l5 5M5.5 8h5M8 5.5v5"/></svg>2.5×
+    </button>
+    <div class="frame">
+      <button id="back" aria-label="Previous frame"><svg viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5"/></svg></button>
+      <span id="stamp" aria-live="polite"></span>
+      <button id="next" aria-label="Next frame"><svg viewBox="0 0 20 20"><path d="M8 5l5 5-5 5"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="panes">
+  <div class="source"><div class="caption">Original video<span id="number"></span></div><div class="photo"><img alt="Source video frame"></div><div class="metric">Held out of training</div></div>
+  <div class="render"><div class="caption"><select aria-label="First model"></select><span></span></div><div class="photo"><img alt=""></div><div class="metric"></div></div>
+  <div class="render"><div class="caption"><select aria-label="Second model"></select><span></span></div><div class="photo"><img alt=""></div><div class="metric"></div></div>
+</div>
+<nav aria-label="Video frames"></nav>
+<div class="instructions"><span>Choose a model above each view. Click a photo to zoom all views together.</span><a href="#scores">Mean scores</a></div>
+<section id="scores">
+<h2>Image quality across 12 frames</h2>
+<p>Lower LPIPS means a closer perceptual match to the video. Higher SSIM and PSNR mean better structural and pixel agreement. Click a model name in the table to open its 3D viewer.</p>
+<div class="scroll">
+<table><thead><tr><th>Model</th><th>Steps</th><th>Splats</th><th>LPIPS ↓</th><th>SSIM ↑</th><th>PSNR ↑</th></tr></thead><tbody></tbody></table>
+</div>
+<p id="explanation"></p>
+<p>Every view comes from the original camera path. These results test the gaps between recorded training views. For more distant angles, inspect the models in 3D.</p>
+<p id="speed"></p>
+</section>
+</main>
+<script src="scores.js"></script>
+<script>
+const {frames,arms}=results;
+if(results.speed){
+  const link=document.createElement('a');link.href=results.speed;link.textContent='See the speed comparison';
+  document.querySelector('#speed').append(link);
+}
+const one=s=>document.querySelector(s);
+const panels=[...document.querySelectorAll('.render')];
+let index=results.start, zoomed=false;
+one('#settitle').textContent=results.title;
+one('#alternate').textContent=results.other;
+one('#alternate').href=results.link;
+one('#explanation').textContent=results.explanation;
+const keys=Object.keys(arms).sort((a,b)=>arms[a].lpips-arms[b].lpips);
+const thumbnails=frames.map((f,i)=>{
+  const button=document.createElement('button');
+  button.setAttribute('aria-label','Show frame '+f.index+' at '+f.seconds.toFixed(2)+' seconds');
+  button.title=f.seconds.toFixed(2)+' s';
+  const img=new Image(); img.alt=''; img.src='frames/source-'+f.name+'.png'; button.append(img);
+  button.onclick=()=>show(i); one('nav').append(button); return button;
+});
+for(const key of keys){
+  const a=arms[key], row=one('tbody').insertRow();
+  row.id='row-'+key;
+  for(const value of [a.title, a.steps.toLocaleString('en-US'),a.splats.toLocaleString('en-US'),a.lpips.toFixed(4),a.ssim.toFixed(4),a.psnr.toFixed(2)+' dB'])row.insertCell().textContent=value;
+  const link=document.createElement('a'); link.href=a.viewer; link.textContent=a.title;
+  row.cells[0].replaceChildren(link);row.cells[0].className='name';
+  const track=document.createElement('span'), bar=document.createElement('i');
+  track.className='bar';bar.style.width=(a.lpips/Math.max(...keys.map(k=>arms[k].lpips))*100)+'%';
+  track.append(bar);row.cells[3].append(track);
+}
+panels.forEach((panel,i)=>{
+  const select=panel.querySelector('select');
+  for(const key of ['source',...Object.keys(arms)])select.add(new Option(arms[key]?.title||'Original video',key));
+  select.value=i?results.pick:'high'; select.onchange=()=>show(index);
+});
+function show(i){
+  index=Math.max(0,Math.min(frames.length-1,i));
+  const f=frames[index];
+  one('#number').textContent='Frame '+f.index;
+  one('#stamp').textContent=f.seconds.toFixed(2)+' s';
+  one('.source img').src='frames/source-'+f.name+'.png';
+  thumbnails.forEach((b,j)=>b.setAttribute('aria-current',j===index));
+  one('#back').disabled=index===0; one('#next').disabled=index===frames.length-1;
+  for(const key of keys)one('#row-'+key).className='';
+  for(const panel of panels){
+    const k=panel.querySelector('select').value, a=arms[k], image=panel.querySelector('img');
+    image.src='frames/'+k+'-'+f.name+'.png';image.alt=(a?.title||'Source video')+' at frame '+f.index;
+    panel.querySelector('.caption span').textContent=a?a.steps.toLocaleString('en-US')+' steps':'Frame '+f.index;
+    panel.querySelector('.metric').textContent=a?'LPIPS '+a.samples[index][2].toFixed(3)+' · SSIM '+a.samples[index][0].toFixed(3)+' · '+a.samples[index][1].toFixed(2)+' dB':'Held out of training';
+    if(a)one('#row-'+k).className='active';
+  }
+}
+function zoom(value){
+  zoomed=value; one('.panes').classList.toggle('enlarge',value);
+  one('#zoom').setAttribute('aria-pressed',value);
+}
+function focusAt(e){
+  const rect=e.currentTarget.getBoundingClientRect(), panes=one('.panes');
+  panes.style.setProperty('--x',100*(e.clientX-rect.x)/rect.width+'%');
+  panes.style.setProperty('--y',100*(e.clientY-rect.y)/rect.height+'%');
+}
+for(const photo of document.querySelectorAll('.photo')){
+  photo.onclick=e=>{focusAt(e);zoom(!zoomed)};
+  photo.onpointermove=e=>{if(zoomed&&e.pointerType==='mouse')focusAt(e)};
+}
+one('#zoom').onclick=()=>{one('.panes').removeAttribute('style');zoom(!zoomed)};
+one('#back').onclick=()=>show(index-1);one('#next').onclick=()=>show(index+1);
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT'||e.metaKey||e.altKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft')show(index-1);
+  if(e.key==='ArrowRight')show(index+1);
+  if(e.key==='Escape')zoom(false);
+};
+show(index);
+</script>
+</body>
+</html>
